@@ -1,0 +1,101 @@
+
+/* ========================================
+   BUTTERFLIES - A UN MUNDO DE TI
+======================================== */
+
+.butterflies-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.butterfly {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+
+  width: var(--size);
+  height: var(--size);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  animation:
+    butterfly-float var(--duration) ease-in-out infinite;
+
+  animation-delay: var(--delay);
+
+  will-change: transform;
+}
+
+.butterfly-wings {
+  overflow: visible;
+  filter:
+    drop-shadow(0 0 5px rgba(198, 142, 255, 0.8))
+    drop-shadow(0 0 12px rgba(170, 100, 255, 0.5));
+
+  transform-origin: center;
+}
+
+/* Aleteo del ala izquierda */
+.wing-left {
+  transform-box: fill-box;
+  transform-origin: 95% 50%;
+  animation: wing-left-flap 0.45s ease-in-out infinite alternate;
+}
+
+/* Aleteo del ala derecha */
+.wing-right {
+  transform-box: fill-box;
+  transform-origin: 5% 50%;
+  animation: wing-right-flap 0.45s ease-in-out infinite alternate;
+}
+
+/* Movimiento de vuelo */
+@keyframes butterfly-float {
+  0% {
+    transform: translate(0, 0) rotate(-5deg);
+  }
+
+  25% {
+    transform: translate(35px, -25px) rotate(5deg);
+  }
+
+  50% {
+    transform: translate(65px, 10px) rotate(-3deg);
+  }
+
+  75% {
+    transform: translate(25px, 35px) rotate(7deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(-5deg);
+  }
+}
+
+/* Aleteo */
+@keyframes wing-left-flap {
+  from {
+    transform: rotateY(0deg) rotateZ(0deg);
+  }
+
+  to {
+    transform: rotateY(65deg) rotateZ(-8deg);
+  }
+}
+
+@keyframes wing-right-flap {
+  from {
+    transform: rotateY(0deg) rotateZ(0deg);
+  }
+
+  to {
+    transform: rotateY(-65deg) rotateZ(8deg);
+  }
+}

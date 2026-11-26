@@ -1,0 +1,69 @@
+
+.chapter-scene {
+  position: relative;
+  border-radius: 28px;
+  animation: chapterEnter 0.8s ease both;
+  transition: background 0.8s ease;
+}
+
+/* Cada capítulo tiene su propia atmósfera */
+
+.scene-intro {
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    rgba(126, 65, 190, 0.18),
+    transparent 70%
+  );
+}
+
+.scene-beginning {
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    rgba(220, 130, 180, 0.20),
+    transparent 70%
+  );
+}
+
+.scene-memories {
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    rgba(100, 110, 220, 0.20),
+    transparent 70%
+  );
+}
+
+.scene-distance {
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    rgba(70, 150, 210, 0.20),
+    transparent 70%
+  );
+}
+
+.scene-future {
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    rgba(190, 130, 255, 0.22),
+    transparent 70%
+  );
+}
+
+/* Entrada suave */
+
+@keyframes chapterEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-scene {
+    animation: none;
+  }
+}

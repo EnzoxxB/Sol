@@ -1,0 +1,132 @@
+
+.ambient-player {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  padding: 13px 18px;
+  border: 1px solid rgba(190, 150, 255, 0.3);
+  border-radius: 18px;
+
+  background: rgba(24, 14, 48, 0.82);
+  backdrop-filter: blur(16px);
+
+  box-shadow: 0 0 30px rgba(130, 70, 200, 0.15);
+  color: white;
+}
+
+.ambient-player-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ambient-player-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+
+  background: rgba(160, 110, 230, 0.2);
+  color: #d8baff;
+  font-size: 22px;
+}
+
+.ambient-player-title {
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ambient-player-subtitle {
+  color: #bda8dc;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.ambient-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ambient-play-button,
+.ambient-volume-button {
+  color: #e9d5ff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ambient-play-button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(160, 110, 230, 0.25);
+}
+
+.ambient-play-button:hover,
+.ambient-volume-button:hover {
+  color: white;
+  transform: scale(1.12);
+}
+
+.ambient-volume-slider {
+  width: 75px;
+  accent-color: #bd91ff;
+  cursor: pointer;
+}
+
+.ambient-volume-value {
+  min-width: 30px;
+  color: #cbb5ec;
+  font-size: 10px;
+}
+
+@media (max-width: 600px) {
+  .ambient-player {
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 13px;
+  }
+
+  .ambient-player-controls {
+    gap: 9px;
+  }
+
+  .ambient-volume-slider {
+    width: 55px;
+  }
+}
+
+.ambient-player-icon.music-playing {
+  animation: musicPulse 2s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(190, 150, 255, 0);
+  }
+
+  50% {
+    transform: scale(1.12);
+    box-shadow: 0 0 18px rgba(190, 150, 255, 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-player-icon.music-playing {
+    animation: none;
+  }
+}

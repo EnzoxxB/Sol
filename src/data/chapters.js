@@ -1,0 +1,55 @@
+
+const chapters = [
+  {
+    id: 'universe',
+    number: '01',
+    title: 'Nuestro universo',
+    subtitle: 'Todo comienza bajo el mismo cielo',
+    description: 'Un pequeño universo creado para contar nuestra historia.',
+    scene: 'intro',
+    memories: [],
+    available: true,
+  },
+  {
+    id: 'beginning',
+    number: '02',
+    title: 'Donde todo comenzó',
+    subtitle: 'Una coincidencia que cambió nuestras vidas',
+    description: 'El comienzo de nuestra historia y cómo llegamos a conocernos.',
+    scene: 'beginning',
+    memories: [],
+    available: true,
+  },
+  {
+    id: 'memories',
+    number: '03',
+    title: 'Recuerdos entre estrellas',
+    subtitle: 'Pequeños momentos, grandes recuerdos',
+    description: 'Todos esos instantes que compartimos a pesar de la distancia.',
+    scene: 'memories',
+    memories: [],
+    available: true,
+  },
+  {
+    id: 'distance',
+    number: '04',
+    title: 'Dos mundos, un destino',
+    subtitle: 'Separados por kilómetros, unidos por algo más',
+    description: 'Todo lo que hemos construido estando lejos.',
+    scene: 'distance',
+    memories: [],
+    available: true,
+  },
+  {
+    id: 'future',
+    number: '05',
+    title: 'Lo que todavía nos espera',
+    subtitle: 'Nuestra historia continúa',
+    description: 'Todos los momentos que todavía nos quedan por vivir.',
+    scene: 'future',
+    memories: [],
+    available: true,
+  },
+]
+
+export default chapters

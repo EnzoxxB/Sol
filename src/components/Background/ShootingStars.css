@@ -1,0 +1,70 @@
+
+.shooting-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.shooting-star {
+  position: absolute;
+  left: -250px;
+
+  width: 180px;
+  height: 2px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(190, 150, 255, 0.3),
+    #e9d5ff,
+    white
+  );
+
+  box-shadow:
+    0 0 8px #c9a5ff,
+    0 0 18px rgba(170, 100, 255, 0.8);
+
+  opacity: 0;
+
+  animation: shootingStar 10s linear infinite;
+}
+
+.shooting-star:nth-child(1) {
+  top: 12%;
+  animation-delay: 0s;
+}
+
+.shooting-star:nth-child(2) {
+  top: 28%;
+  animation-delay: 3s;
+}
+
+.shooting-star:nth-child(3) {
+  top: 8%;
+  animation-delay: 6s;
+}
+
+@keyframes shootingStar {
+  0%, 15% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(25deg);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  40% {
+    opacity: 1;
+    transform: translate(120vw, 55vh) rotate(25deg);
+  }
+
+  45%, 100% {
+    opacity: 0;
+    transform: translate(120vw, 55vh) rotate(25deg);
+  }
+}

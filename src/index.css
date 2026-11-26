@@ -1,0 +1,63 @@
+
+@import "tailwindcss";
+
+/* Configuración global */
+:root {
+  font-family: 'Segoe UI', sans-serif;
+  color: #ffffff;
+  background: #080817;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* Cursor principal: Stitch */
+
+body,
+body * {
+  cursor: url('/cursors/stitch.png') 85 85, auto;
+}
+
+/* Cursor para elementos interactivos */
+
+button,
+a,
+[role="button"],
+input,
+select, 
+textarea {
+  cursor: url('/cursors/stitch-hover.png') 60 85, pointer;
+}
+
+/* Dispositivos táctiles */
+
+@media (pointer: coarse) {
+  body,
+  body *,
+  button,
+  a,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    cursor: auto;
+  }
+}
