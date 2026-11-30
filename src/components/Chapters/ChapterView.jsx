@@ -1,14 +1,25 @@
+
 import './ChapterView.css'
 import { useState } from 'react'
 import MemoryModal from '../Memories/MemoryModal'
+import ChapterEnvironment from './ChapterEnvironment'
+import './ChapterEnvironment.css'
 
-function ChapterView({ chapter, memories, onBack }) {
-    const [activeMemory, setActiveMemory] = useState(null)
+function ChapterView({
+  chapter,
+  memories,
+  exploredMemoryIds,
+  onExploreMemory,
+  onBack
+}) {
+  const [activeMemory, setActiveMemory] = useState(null)
+
   return (
     <section
-        className={`chapter-scene scene-${chapter.scene} w-full max-w-5xl px-6 py-12 mx-auto`}
+      className={`chapter-scene chapter-enter scene-${chapter.scene} w-full max-w-5xl px-6 py-12 mx-auto`}
     >
-      {/* Encabezado del capítulo */}
+      <ChapterEnvironment scene={chapter.scene} />
+      {/* Encabezado */}
       <div className="text-center mb-12">
         <span className="text-purple-300 tracking-[0.3em] text-xs">
           CAPÍTULO {chapter.number}
@@ -32,100 +43,95 @@ function ChapterView({ chapter, memories, onBack }) {
         </p>
       </div>
 
-      {/* Recuerdos del capítulo */}
+      {/* Recuerdos */}
       <div className="max-w-3xl mx-auto">
         <h3 className="text-2xl text-white font-semibold text-center mb-8">
           Recuerdos de este capítulo ✨
         </h3>
 
-        
         {memories?.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {memories.map((memory) => (
-            <article
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            
+          {memories.map((memory) => {
+            const isExplored = exploredMemoryIds.includes(memory.id)
+
+            return (
+              <article
                 key={memory.id}
-                className="rounded-2xl border border-purple-300/20
-                bg-purple-950/40 backdrop-blur-md overflow-hidden
-                hover:border-purple-300/50 transition-all duration-300 cursor-pointer hover:-translate-y-1"
-                onClick={() => setActiveMemory(memory)}
+                className="memory-card rounded-2xl border border-purple-300/20
+                  bg-purple-950/40 backdrop-blur-md overflow-hidden
+                  hover:border-purple-300/50 transition-all duration-300
+                  cursor-pointer hover:-translate-y-1"
+                onClick={() => {
+                  setActiveMemory(memory)
+                  onExploreMemory(memory)
+                }}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
+                  if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault()
                     setActiveMemory(memory)
-                }
+                    onExploreMemory(memory)
+                  }
                 }}
-            >
+              >
                 {memory.image && (
-                <img
+                  <img
                     src={memory.image}
                     alt={memory.title}
-                    className="w-full h-56 object-cover"
-                />
+                    className="memory-card-image w-full object-cover"
+                  />
                 )}
 
-                <div className="p-6">
-                <div className="flex items-center justify-between gap-3 mb-3">
+                <div className="memory-card-body p-6">
+                  <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-purple-300 text-xs uppercase tracking-widest">
-                    {memory.type === 'image' && '📷 Fotografía'}
-                    {memory.type === 'letter' && '💌 Carta'}
-                    {memory.type === 'song' && '🎵 Canción'}
-                    {memory.type === 'video' && '🎬 Video'}
+                      {memory.type === 'image' && '📷 Fotografía'}
+                      {memory.type === 'letter' && '💌 Carta'}
+                      {memory.type === 'song' && '🎵 Canción'}
+                      {memory.type === 'video' && '🎬 Video'}
                     </span>
 
                     {memory.date && (
-                    <span className="text-purple-300/60 text-xs">
+                      <span className="text-purple-300/60 text-xs">
                         {memory.date}
-                    </span>
+                      </span>
                     )}
-                </div>
+                  </div>
 
-                <h4 className="text-white text-xl font-semibold mb-3">
+                  <h4 className="memory-card-title text-white text-xl font-semibold mb-3">
                     {memory.title}
-                </h4>
+                  </h4>
 
-                <p className="text-purple-200/80 leading-relaxed">
+                  <p className="memory-card-description text-purple-200/80 leading-relaxed">
                     {memory.description}
-                </p>
+                  </p>
 
-                {memory.type === 'letter' && memory.content && (
-                    <div className="mt-4 p-4 rounded-xl bg-purple-900/40">
-                    <p className="text-purple-100 leading-relaxed whitespace-pre-line">
-                        {memory.content}
-                    </p>
-                    </div>
-                )}
-
-                {(memory.type === 'song' || memory.type === 'video') &&
-                    memory.url && (
-                    <a
-                        href={memory.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block mt-5 text-purple-300
-                        hover:text-white transition-colors"
-                    >
-                        {memory.type === 'song'
-                        ? '▶ Escuchar canción'
-                        : '▶ Ver video'}
-                    </a>
-                    )}
+                  <div className={`mt-auto pt-4 text-xs ${
+                    isExplored
+                      ? 'text-purple-300'
+                      : 'text-purple-300/50'
+                  }`}>
+                    {isExplored ? '✦ Descubierto' : '✧ Por descubrir'}
+                  </div>
                 </div>
-            </article>
-            ))}
-        </div>
+              </article>
+            )
+          })}
+          </div>
         ) : (
-        <div className="text-center rounded-2xl border border-purple-300/20
+          <div className="text-center rounded-2xl border border-purple-300/20
             bg-purple-950/30 backdrop-blur-md p-10">
             <span className="text-4xl">🌙</span>
             <p className="text-purple-200 mt-4">
-            Todavía quedan recuerdos por agregar a este capítulo.
+              Todavía quedan recuerdos por agregar a este capítulo.
             </p>
             <p className="text-purple-300/60 text-sm mt-2">
-            Esta historia seguirá creciendo con el tiempo...
+              Esta historia seguirá creciendo con el tiempo...
             </p>
-        </div>
+          </div>
         )}
       </div>
 
@@ -140,10 +146,12 @@ function ChapterView({ chapter, memories, onBack }) {
           ← Volver al universo
         </button>
       </div>
+
+      {/* Modal */}
       <MemoryModal
         memory={activeMemory}
         onClose={() => setActiveMemory(null)}
-        />
+      />
     </section>
   )
 }

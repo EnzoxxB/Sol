@@ -29,17 +29,23 @@ function WelcomeScreen({ onStart, isLeaving }) {
           <span>✧</span>
         </div>
 
-        <p className="welcome-message">
-          Hay encuentros que parecen escritos por el destino.
-          <br />
-          Historias que comienzan de una manera inesperada
-          <br />
-          y que terminan convirtiéndose en algo extraordinario.
-        </p>
+        <div className="welcome-dedication">
+          <p>
+            Tú y yo, a un mundo de distancia,
+            unidos por un lazo que traspasó
+            el tiempo y la distancia.
+          </p>
 
-        <p className="welcome-dedication">
-          Este pequeño universo es para ti, mi Sol. 💜
-        </p>
+          <p className="dedication-personal">
+            Este espacio es para ti, mi amor.
+            Espero que lo disfrutes tanto como yo
+            disfruté creándolo para ti.
+          </p>
+
+          <p className="dedication-love">
+            Te amo mucho mi Sol. 💜
+          </p>
+        </div>
 
         <button
           className="welcome-button"

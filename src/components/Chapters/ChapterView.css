@@ -1,69 +1,144 @@
 
 .chapter-scene {
   position: relative;
+  isolation: isolate;
   border-radius: 28px;
-  animation: chapterEnter 0.8s ease both;
   transition: background 0.8s ease;
+  overflow: hidden;
 }
 
-/* Cada capítulo tiene su propia atmósfera */
+/* Atmósfera de cada capítulo */
 
 .scene-intro {
-  background: radial-gradient(
-    ellipse at 50% 35%,
-    rgba(126, 65, 190, 0.18),
-    transparent 70%
-  );
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(126, 65, 190, 0.24),
+      transparent 70%
+    );
 }
 
 .scene-beginning {
-  background: radial-gradient(
-    ellipse at 50% 35%,
-    rgba(220, 130, 180, 0.20),
-    transparent 70%
-  );
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(220, 130, 180, 0.24),
+      transparent 70%
+    );
 }
 
 .scene-memories {
-  background: radial-gradient(
-    ellipse at 50% 35%,
-    rgba(100, 110, 220, 0.20),
-    transparent 70%
-  );
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(100, 110, 220, 0.26),
+      transparent 70%
+    );
 }
 
 .scene-distance {
-  background: radial-gradient(
-    ellipse at 50% 35%,
-    rgba(70, 150, 210, 0.20),
-    transparent 70%
-  );
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(70, 150, 210, 0.25),
+      transparent 70%
+    );
 }
 
 .scene-future {
-  background: radial-gradient(
-    ellipse at 50% 35%,
-    rgba(190, 130, 255, 0.22),
-    transparent 70%
-  );
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(190, 130, 255, 0.27),
+      transparent 70%
+    );
 }
 
-/* Entrada suave */
+/* Entrada cinematográfica */
+
+.chapter-enter {
+  animation: chapterEnter 1.2s ease-out both;
+  transform-origin: center center;
+}
 
 @keyframes chapterEnter {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(20px);
+    transform: scale(0.94) translateY(20px);
+    filter: blur(8px);
   }
 
-  to {
+  60% {
     opacity: 1;
-    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chapter-scene {
+  .chapter-enter {
     animation: none;
+  }
+}
+
+
+/* Tarjetas de recuerdos: tamaño uniforme */
+
+.memory-card {
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Imagen con altura fija */
+
+.memory-card-image {
+  height: 140px;
+  min-height: 140px;
+  flex-shrink: 0;
+}
+
+/* Contenido flexible */
+
+.memory-card-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Evitar que textos largos deformen las tarjetas */
+
+.memory-card-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.memory-card-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Ajustes para móviles */
+
+@media (max-width: 640px) {
+  .memory-card {
+    height: 290px;
+  }
+
+  .memory-card-image {
+    height: 120px;
+    min-height: 120px;
   }
 }

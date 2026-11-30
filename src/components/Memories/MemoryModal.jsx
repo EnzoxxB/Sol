@@ -1,8 +1,26 @@
 
+import { useState } from 'react'
 import './MemoryModal.css'
+import SpotifyPlayer from './SpotifyPlayer'
+import AudioPlayer from '../Audio/AudioPlayer'
+
+const memoryTypes = {
+  image: { icon: '📷', label: 'Fotografía' },
+  letter: { icon: '💌', label: 'Carta' },
+  song: { icon: '🎵', label: 'Canción' },
+  playlist: { icon: '🎧', label: 'Playlist' },
+  video: { icon: '🎬', label: 'Video' }
+}
 
 function MemoryModal({ memory, onClose }) {
+  const [imageExpanded, setImageExpanded] = useState(false)
+
   if (!memory) return null
+
+  const type = memoryTypes[memory.type] || {
+    icon: '✨',
+    label: 'Recuerdo especial'
+  }
 
   return (
     <div
@@ -10,8 +28,11 @@ function MemoryModal({ memory, onClose }) {
       onClick={onClose}
     >
       <article
-        className="memory-modal"
+        className={`memory-modal memory-modal-${memory.type}`}
         onClick={(event) => event.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="memory-title"
       >
         <button
           onClick={onClose}
@@ -24,15 +45,21 @@ function MemoryModal({ memory, onClose }) {
         <div className="memory-modal-content">
 
           <span className="text-purple-300 text-xs uppercase tracking-widest">
-            {memory.type === 'image' && '📷 Fotografía'}
-            {memory.type === 'letter' && '💌 Carta'}
-            {memory.type === 'song' && '🎵 Canción'}
-            {memory.type === 'video' && '🎬 Video'}
+            {type.icon} {type.label}
           </span>
 
-          <h2 className="text-3xl font-bold text-white mt-3 mb-2">
+          <h2
+            id="memory-title"
+            className="text-3xl font-bold text-white mt-3 mb-2"
+          >
             {memory.title}
           </h2>
+
+          {memory.subtitle && (
+            <p className="text-purple-200/80 text-sm mb-3">
+              {memory.subtitle}
+            </p>
+          )}
 
           {memory.date && (
             <p className="text-purple-300/60 text-sm mb-6">
@@ -41,16 +68,25 @@ function MemoryModal({ memory, onClose }) {
           )}
 
           {memory.image && (
-            <img
-              src={memory.image}
-              alt={memory.title}
-              className="memory-modal-image"
-            />
+            <button
+              className="memory-image-button"
+              onClick={() => setImageExpanded(true)}
+              aria-label="Ampliar fotografía"
+            >
+              <img
+                src={memory.image}
+                alt={memory.title}
+                className="memory-modal-image"
+              />
+              <span>✧ Toca para ampliar ✧</span>
+            </button>
           )}
 
-          <p className="text-purple-100/80 leading-relaxed mt-5">
-            {memory.description}
-          </p>
+          {memory.description && (
+            <p className="text-purple-100/80 leading-relaxed mt-5">
+              {memory.description}
+            </p>
+          )}
 
           {memory.type === 'letter' && memory.content && (
             <div className="memory-letter">
@@ -58,20 +94,88 @@ function MemoryModal({ memory, onClose }) {
             </div>
           )}
 
-          {(memory.type === 'song' || memory.type === 'video') &&
-            memory.url && (
-              <a
-                href={memory.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block mt-6 text-purple-300 hover:text-white"
-              >
-                {memory.type === 'song'
-                  ? '▶ Escuchar canción'
-                  : '▶ Ver video'}
-              </a>
-            )}
+          {memory.type === 'song' && memory.song && (
+            <p className="text-purple-200/80 mt-5">
+              ♫ {memory.song}
+            </p>
+          )}
+
+          {memory.type === 'playlist' && memory.spotifyEmbedUrl && (
+            <div className="memory-playlist">
+              <iframe
+                src={memory.spotifyEmbedUrl}
+                title={memory.title || 'Playlist de Spotify'}
+                width="100%"
+                height="352"
+                style={{ borderRadius: '12px', border: 0 }}
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+              />
+
+              {memory.spotifyPlaylistUrl && (
+                <a
+                  href={memory.spotifyPlaylistUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="memory-playlist-link"
+                >
+                  Abrir playlist en Spotify ↗
+                </a>
+              )}
+            </div>
+          )}
+
+          {memory.location && (
+            <p className="text-purple-200/60 text-sm mt-4">
+              📍 {memory.location}
+            </p>
+          )}
+
+          {memory.surprise && (
+            <div className="memory-surprise">
+              <span>✧ Un detalle para ti ✧</span>
+              <p>{memory.surprise}</p>
+            </div>
+          )}
+
+          {memory.audio && (
+            <AudioPlayer
+              key={memory.id}
+              src={memory.audio}
+              title={memory.song || memory.title}
+            />
+          )}
+
+          {memory.embedUrl && (
+            <SpotifyPlayer
+              key={memory.id}
+              url={memory.embedUrl}
+              title={memory.song || memory.title}
+            />
+          )}
+
         </div>
+
+        {imageExpanded && (
+          <div
+            className="memory-image-lightbox"
+            onClick={() => setImageExpanded(false)}
+          >
+            <button
+              className="lightbox-close"
+              onClick={() => setImageExpanded(false)}
+              aria-label="Cerrar fotografía"
+            >
+              ✕
+            </button>
+
+            <img
+              src={memory.image}
+              alt={memory.title}
+              onClick={(event) => event.stopPropagation()}
+            />
+          </div>
+        )}
       </article>
     </div>
   )

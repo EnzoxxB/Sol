@@ -102,3 +102,180 @@
     animation: none;
   }
 }
+
+.memory-surprise {
+  margin-top: 32px;
+  padding: 22px;
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  border-radius: 18px;
+  background: rgba(139, 92, 246, 0.09);
+  text-align: center;
+  animation: surpriseAppear 0.8s ease both;
+}
+
+.memory-surprise span {
+  display: block;
+  color: #d8b4fe;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.memory-surprise p {
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.7;
+  font-style: italic;
+}
+
+@keyframes surpriseAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.memory-image-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin-top: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.memory-image-button img {
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.memory-image-button:hover img {
+  transform: scale(1.02);
+  filter: brightness(1.1);
+}
+
+.memory-image-button span {
+  display: block;
+  margin-top: 10px;
+  color: rgba(216, 180, 254, 0.65);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+.memory-image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: rgba(8, 4, 20, 0.94);
+  backdrop-filter: blur(14px);
+  animation: lightboxAppear 0.3s ease both;
+}
+
+.memory-image-lightbox img {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 0 50px rgba(168, 85, 247, 0.2);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  color: white;
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+@keyframes lightboxAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .memory-image-lightbox {
+    padding: 12px;
+  }
+
+  .lightbox-close {
+    top: 15px;
+    right: 18px;
+  }
+}
+
+
+.memory-spotify {
+  width: 100%;
+  margin-top: 24px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+
+.memory-spotify {
+  width: 100%;
+  margin-top: 28px;
+  padding: 18px;
+  border: 1px solid rgba(192, 132, 252, 0.2);
+  border-radius: 18px;
+  background: rgba(88, 55, 140, 0.12);
+  overflow: hidden;
+}
+
+.memory-spotify-title {
+  color: #d8b4fe;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.memory-spotify-loading {
+  color: rgba(216, 180, 254, 0.65);
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+}
+
+.memory-playlist {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.memory-playlist iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.memory-playlist-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #d8b4fe;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.memory-playlist-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
