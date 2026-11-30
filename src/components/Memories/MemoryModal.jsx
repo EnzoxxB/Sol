@@ -14,6 +14,7 @@ const memoryTypes = {
 
 function MemoryModal({ memory, onClose }) {
   const [imageExpanded, setImageExpanded] = useState(false)
+  const [activeLetterIndex, setActiveLetterIndex] = useState(null)
 
   if (!memory) return null
 
@@ -86,6 +87,68 @@ function MemoryModal({ memory, onClose }) {
             <p className="text-purple-100/80 leading-relaxed mt-5">
               {memory.description}
             </p>
+          )}
+
+          {memory.letters && (
+            <div className="memory-letters">
+              {activeLetterIndex === null ? (
+                <>
+                  <p className="memory-letters-intro">
+                    Dos cartas, escritas desde dos lugares distintos,
+                    pero con el corazón contando la misma historia. 💜
+                  </p>
+
+                  <div className="memory-letters-list">
+                    {memory.letters.map((letter, index) => (
+                      <button
+                        key={index}
+                        className="memory-envelope"
+                        onClick={() => setActiveLetterIndex(index)}
+                      >
+                        <span className="memory-envelope-icon">💌</span>
+                        <span className="memory-envelope-author">
+                          {letter.author}
+                        </span>
+                        <span className="memory-envelope-title">
+                          {letter.title}
+                        </span>
+                        <span className="memory-envelope-action">
+                          Abrir carta ✧
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <div className="memory-letter-view">
+                  <button
+                    className="memory-letter-back"
+                    onClick={() => setActiveLetterIndex(null)}
+                  >
+                    ← Volver a las cartas
+                  </button>
+
+                  <span className="memory-letter-author">
+                    {memory.letters[activeLetterIndex].author}
+                  </span>
+
+                  <h3>{memory.letters[activeLetterIndex].title}</h3>
+
+                  <div className="memory-letter-content">
+                    {memory.letters[activeLetterIndex].content}
+                  </div>
+
+                  {activeLetterIndex === 0 && memory.letters.length > 1 && (
+                    <button
+                      className="memory-letter-next"
+                      onClick={() => setActiveLetterIndex(1)}
+                    >
+                      Leer la carta de Enzo 💜
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
           )}
 
           {memory.type === 'letter' && memory.content && (

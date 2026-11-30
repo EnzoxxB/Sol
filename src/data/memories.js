@@ -416,7 +416,137 @@ Y quién sabe… quizás algún día podamos recordar estas conversaciones y son
 
     unlockable: false,
     requiredMemoryIds: []
+  },
+  {
+    id: 'universe-003',
+    chapterId: 'universe',
+    date: '2026-11-20',
+    type: 'letter',
+
+    title: 'Dos almas, una historia',
+    subtitle: 'Dos perspectivas, dos corazones y un mismo deseo',
+
+    description: 'Nuestro primer mes desde que decidimos acercarnos un poquito más. Dos cartas, escritas por separado, que terminaron contando una misma historia.',
+
+    image: '/images/recuerdos/primer-mes.png',
+    song: 'Perfect - Ed Sheeran',
+    url: 'https://open.spotify.com/intl-es/track/0tgVpDi06FyKpA1z0VMD4v?si=aaedcfd106ee4612',
+    embedUrl: 'https://open.spotify.com/track/0tgVpDi06FyKpA1z0VMD4v',
+
+    letters: [
+      {
+        author: 'Sol ☀️',
+        title: 'Con todo mi cariño, tu Sol',
+        content: `Mi Enzo hermoso, Hoy se cumple un mes desde que comenzamos a hablar por WhatsApp. Y aunque nuestra historia había empezado antes, entre conversaciones por Roblox, siento que aquel 20 de octubre fue el comienzo de algo todavía más especial entre nosotros.
+
+Me causa mucha ternura pensar en cómo comenzó todo. Quién diría que detrás de una pantalla, entre conversaciones y momentos compartidos, iba a encontrar a alguien que hoy significa tanto para mí.
+
+Este mes ha sido maravilloso, mi amor. Me has hecho sentir tantas cosas bonitas que a veces ni siquiera sé cómo explicarlas.
+
+Durante noviembre te has dedicado a sorprenderme día tras día, a inventar actividades para nosotros, a buscar maneras de conocernos más, de reírnos, de compartir y de seguir construyendo esta conexión tan linda que tenemos.
+
+Y ¿sabes qué es lo que más me emociona? Que no tienes la obligación de hacer nada de eso, pero aun así lo haces. Porque te nace, porque quieres verme feliz y porque también quieres que esto que estamos construyendo sea especial.
+
+Me encanta tu manera de quererme, tu dedicación, tus ocurrencias y esa capacidad que tienes de hacer que algo tan sencillo termine convirtiéndose en un recuerdo precioso.
+
+Me has hecho sentir querida, valorada, escuchada y, sobre todo, importante en tu vida.
+
+También me has permitido conocerte de una manera muy bonita. Hemos compartido risas, conversaciones profundas, momentos románticos, nuestras locuras y hasta esas pequeñas tonterías que solamente nosotros entendemos.
+
+Y me encanta poder ser yo contigo, sin tener que aparentar nada. Poder ser intensa, regalona, juguetona, sensible y romántica. Me gusta que conozcas todas esas versiones de mí y que sigas queriendo descubrir más.
+
+Hay momentos en los que me quedo pensando en lo increíble que es sentir tanto cariño por alguien que todavía no he podido abrazar. Porque sí, mi amor, tengo unas ganas enormes de tenerte cerquita, mirarte a los ojos y poder demostrarte con abrazos y besitos todo lo que hoy intento expresarte con palabras.
+
+Pero mientras llega ese momento, estoy disfrutando muchísimo de nosotros, de nuestras llamadas, nuestros juegos, nuestras conversaciones y de todo lo que hemos ido creando juntos.
+
+Este mes me he sentido feliz, ilusionada, emocionada, enamorada y también agradecida. Agradecida de haberte encontrado, de que nuestras conversaciones no se quedaran solamente en Roblox y de que aquel 20 de octubre nos diera la oportunidad de acercarnos todavía más.
+
+Y quiero que sepas algo, bebé: no necesito que todos nuestros días sean extraordinarios. También quiero los días simples contigo. Esos en los que no tengamos nada preparado, en los que solamente conversemos, nos riamos o nos acompañemos haciendo cualquier cosita.
+
+Porque más allá de todas las actividades maravillosas que has organizado, lo que más me gusta de este mes has sido tú.
+
+Me emociona imaginar el día en que por fin podamos abrazarnos y recordar que todo comenzó con dos personas conversando por Roblox, sin imaginar hasta dónde podían llegar sus sentimientos.
+
+Hoy no celebramos un mes desde que nos conocimos, sino un mes desde que dimos un pasito más en nuestra historia. Y qué bonito ha sido ese pasito, mi amor.
+
+Si pudiera regresar al 20 de octubre, volvería a darte mi WhatsApp, volvería a conversar contigo y volvería a elegir vivir cada uno de estos momentos.
+
+Gracias por este primer mes tan especial, mi Enzo. Gracias por hacerme sonreír tanto y por regalarme una historia que quiero seguir escribiendo contigo.
+
+Te amo muchísimo, mi amor. 💜
+
+Con todo mi cariño, tu Sol. ☀️
+
+P. D.: Y pensar que todo comenzó jugando Roblox… quién diría que mi persona favorita terminaría apareciendo ahí. ❤️`
+      },
+      {
+        author: 'Enzo 💜',
+        title: 'Dos almas, una historia',
+        content: `20 de noviembre — Nuestro primer mes
+
+Quién diría que una simple partida de Roblox terminaría convirtiéndose en el comienzo de una historia tan bonita.
+
+Todo comenzó casi sin que nos diéramos cuenta. Dos personas detrás de una pantalla, compartiendo conversaciones, momentos y pequeñas ocurrencias, sin imaginar que poco a poco empezarían a ocupar un lugar tan importante en la vida del otro.
+
+Quizás nuestra historia había comenzado mucho antes de aquel 20 de octubre. Quizás nuestras almas ya se conocían de alguna manera, unidas a través del tiempo, esperando la oportunidad de volver a encontrarse. O quizás simplemente tuvimos la suerte de coincidir en el momento indicado. Sea cual sea la respuesta, hay algo en lo que ambos estamos de acuerdo: conocernos ha sido una de las cosas más bonitas que nos ha pasado.
+
+Entre conversaciones por Roblox, risas y momentos compartidos, llegó aquel 20 de octubre. Un día que parecía uno más, pero que terminaría marcando un antes y un después en nuestra historia. Decidimos dar un pasito más, intercambiar nuestros WhatsApp y acercarnos un poquito más a nuestras vidas.
+
+Y qué bonito fue aquel pasito.
+
+Desde entonces comenzamos a descubrir algo que nos sorprende incluso hoy: la manera tan natural en la que conectamos. Las coincidencias, las conversaciones que parecen no terminar nunca, las risas, nuestras locuras y esa sensación de conocernos desde siempre, aunque todavía nos quede tanto por descubrir.
+
+Nos encontramos con alguien con quien podemos ser nosotros mismos. Sin aparentar, sin esconder nuestras personalidades. Podemos ser intensos, sensibles, juguetones, románticos, hacer tonterías y compartir hasta las cosas más pequeñas. Y, de alguna manera, todo encuentra su lugar cuando estamos juntos.
+
+Este primer mes estuvo lleno de emociones. Hubo momentos románticos, conversaciones profundas, juegos, películas, canciones y recuerdos que ya forman parte de nosotros. Aprendimos a conocernos un poquito más cada día y descubrimos que incluso la distancia no puede impedirnos compartir momentos especiales.
+
+Durante noviembre, quisimos convertir cada día en una pequeña oportunidad para sorprendernos. Entre actividades, cartas, dibujos, canciones y ocurrencias, fuimos construyendo algo que no depende de grandes acontecimientos, sino de las ganas que tenemos de compartir nuestra vida.
+
+Porque, aunque una de las partes disfrute preparando sorpresas y buscando nuevas maneras de hacer sonreír al otro, la otra encuentra en esos pequeños gestos una muestra de cariño, dedicación y amor. Y detrás de cada actividad hay algo mucho más importante: dos personas que quieren conocerse, cuidarse y hacer feliz a alguien que se ha vuelto especial.
+
+Pero si algo hemos descubierto durante este tiempo es que no necesitamos que todos nuestros días sean extraordinarios.
+
+También queremos los días sencillos. Esas llamadas en las que simplemente conversamos, nos reímos o nos acompañamos mientras hacemos cualquier cosa. Porque, al final, lo más bonito no es lo que hacemos, sino con quién lo compartimos.
+
+Y aunque todavía nos separen kilómetros, hay algo que ya tenemos muy cerca: el cariño que sentimos, las ganas de estar juntos y la ilusión de todo lo que nos espera.
+
+A veces nos sorprende pensar que podemos sentir tanto por alguien a quien todavía no hemos podido abrazar. Que podemos extrañar unos brazos que aún no nos han rodeado, imaginar una mirada que todavía no hemos tenido frente a frente y soñar con momentos que aún no hemos vivido.
+
+Pero sabemos que ese día llegará.
+
+Llegará el momento de encontrarnos, mirarnos a los ojos, abrazarnos sin tener que despedirnos a través de una pantalla y demostrar con besos y abrazos todo aquello que hoy intentamos expresar con palabras.
+
+Quizás entonces recordemos con una sonrisa que todo comenzó con dos personas jugando Roblox, que después llegaron las conversaciones por WhatsApp y que, sin buscarlo, terminamos encontrando a alguien con quien queremos compartir muchísimo más que un simple momento.
+
+Y si pudiéramos regresar a aquel 20 de octubre, volveríamos a elegirlo. Volveríamos a iniciar aquella conversación, a compartir nuestros números y a descubrir todo lo que estaba esperando por nosotros.
+
+Porque hoy no celebramos simplemente un mes desde que comenzamos a hablar por WhatsApp. Celebramos un mes desde que decidimos acercarnos un poquito más, desde que nuestra historia tomó un nuevo rumbo y desde que empezamos a construir algo que ambos queremos seguir escribiendo.
+
+No sabemos exactamente qué nos espera. Todavía hay lugares por conocer, abrazos pendientes, aventuras por vivir, canciones por dedicar y muchísimos recuerdos que todavía no existen.
+
+Pero sí sabemos algo: queremos descubrirlos juntos.
+
+Quizás nuestras almas se hayan encontrado después de mucho tiempo, quizás el universo haya tenido algo que ver o quizás simplemente haya sido una hermosa casualidad. No necesitamos conocer la respuesta.
+
+Nos basta con saber que, entre tantas personas, coincidimos nosotros.
+
+Y que, desde entonces, el Sol brilla un poquito diferente.
+
+Esta es nuestra historia. Dos perspectivas, dos corazones y un mismo deseo: seguir eligiéndonos mientras escribimos todo lo que todavía nos queda por vivir.
+
+Y esto, mi amor, recién comienza.
+
+Con todo nuestro amor.
+Enzo & Sol 💜☀️`
+      }
+    ],
+
+    surprise: 'Si algo me hace feliz de estas cartas, es saber que los dos sentimos que estamos construyendo algo hermoso. Dos personas, dos maneras de expresar lo que sienten y una misma ilusión por todo lo que viene. Te amo, mi Sol. 💜',
+
+    unlockable: false,
+    requiredMemoryIds: []
   }
+
 
 
 

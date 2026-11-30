@@ -279,3 +279,148 @@
   color: #ffffff;
   text-decoration: underline;
 }
+
+/* Cartas del primer mes */
+
+.memory-letters {
+  margin-top: 28px;
+}
+
+.memory-letters-intro {
+  color: rgba(233, 213, 255, 0.8);
+  text-align: center;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.memory-letters-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.memory-envelope {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 190px;
+  padding: 22px 14px;
+  border: 1px solid rgba(216, 180, 254, 0.25);
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(139, 92, 246, 0.18),
+    rgba(76, 29, 149, 0.25)
+  );
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s, border-color 0.3s, background 0.3s;
+}
+
+.memory-envelope:hover {
+  transform: translateY(-5px);
+  border-color: rgba(216, 180, 254, 0.7);
+  background: rgba(139, 92, 246, 0.3);
+}
+
+.memory-envelope-icon {
+  font-size: 38px;
+}
+
+.memory-envelope-author {
+  color: #e9d5ff;
+  font-weight: 600;
+}
+
+.memory-envelope-title {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+}
+
+.memory-envelope-action {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #c4b5fd;
+}
+
+.memory-letter-view {
+  padding: 22px;
+  border: 1px solid rgba(216, 180, 254, 0.25);
+  border-radius: 16px;
+  background: rgba(30, 18, 55, 0.65);
+  animation: letterAppear 0.4s ease;
+}
+
+.memory-letter-back {
+  display: block;
+  margin-bottom: 28px;
+  color: #c4b5fd;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.memory-letter-author {
+  display: block;
+  color: #d8b4fe;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.memory-letter-view h3 {
+  color: white;
+  font-size: 22px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.memory-letter-content {
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.9;
+  white-space: pre-wrap;
+  font-size: 15px;
+}
+
+.memory-letter-next {
+  display: block;
+  margin: 28px auto 0;
+  padding: 12px 20px;
+  border: 1px solid rgba(216, 180, 254, 0.35);
+  border-radius: 30px;
+  color: #e9d5ff;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.memory-letter-next:hover {
+  background: rgba(139, 92, 246, 0.2);
+}
+
+@keyframes letterAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .memory-letters-list {
+    grid-template-columns: 1fr;
+  }
+
+  .memory-envelope {
+    min-height: 150px;
+  }
+
+  .memory-letter-view {
+    padding: 18px;
+  }
+}
